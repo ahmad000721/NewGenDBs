@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parking Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="nav-bar hidden" id="navBar">
+        <h2><span class="brand-mark">P</span> City Parking</h2>
+        <div class="nav-actions">
+            <button id="themeToggleBtn" class="icon-btn theme-toggle" type="button" title="Toggle night theme" aria-label="Switch to night theme">
+                <span id="themeText" class="theme-text">Day Mode</span>
+                <span class="theme-knob">
+                    <svg class="nav-icon sun-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"></path>
+                    </svg>
+                    <svg class="nav-icon moon-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20.5 14.2A7.8 7.8 0 0 1 9.8 3.5 8.8 8.8 0 1 0 20.5 14.2z"></path>
+                        <path d="M17.5 4.5l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6.6-1.5z"></path>
+                    </svg>
+                </span>
+            </button>
+            <div class="settings-menu">
+                <button id="settingsBtn" class="icon-btn settings-toggle" type="button" title="Settings" aria-label="Open settings" aria-expanded="false">
+                    <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6z"></path>
+                        <path d="M19.4 13.5a7.8 7.8 0 0 0 .05-1.5l2-1.55-2-3.45-2.35.95a8.5 8.5 0 0 0-1.3-.75L15.45 4h-4.9l-.35 3.2c-.45.2-.88.45-1.3.75L6.55 7l-2 3.45 2 1.55a7.8 7.8 0 0 0 .05 1.5l-2.05 1.55 2 3.45 2.35-.95c.4.3.83.55 1.3.75l.35 3.2h4.9l.35-3.2c.45-.2.88-.45 1.3-.75l2.35.95 2-3.45-2.05-1.55z"></path>
+                    </svg>
+                </button>
+                <div id="settingsPanel" class="settings-panel hidden">
+                    <h3>Settings</h3>
+                    <p>Use the theme button to switch between light and night mode.</p>
+                    <button id="settingsLogoutBtn" type="button" class="secondary-btn">Back to login</button>
+                </div>
+            </div>
+            <button id="logoutBtn" class="icon-btn logout-toggle" type="button" title="Back to login" aria-label="Back to login">
+                <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"></path>
+                    <path d="M10 17l-5-5 5-5"></path>
+                    <path d="M5 12h11"></path>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <main id="choicePanel" class="auth-page">
+        <section class="card auth-card">
+            <h1>Parking Management System</h1>
+            <p class="muted-text">Please choose how you want to continue.</p>
+
+            <div class="role-actions">
+                <button id="userChoiceBtn" type="button">Continue as User</button>
+                <button id="adminChoiceBtn" type="button" class="secondary-btn">Continue as Admin</button>
+            </div>
+        </section>
+    </main>
+
+    <main id="adminLoginPanel" class="auth-page hidden">
+        <section class="card auth-card">
+            <h1>Admin Login</h1>
+            <p class="muted-text">Enter your admin username and password.</p>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="adminUsername">Username</label>
+                    <input type="text" id="adminUsername" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="adminPassword">Password</label>
+                    <input type="password" id="adminPassword" required>
+                </div>
+
+                <p id="loginMessage" class="error-text"></p>
+
+                <button type="submit">Login</button>
+                <button id="backToChoiceBtn" type="button" class="secondary-btn action-with-icon">
+                    <span class="button-icon back-symbol" aria-hidden="true"></span>
+                    Back
+                </button>
+            </form>
+        </section>
+    </main>
+
+    <main id="userPanel" class="container user-container hidden">
+        <aside class="card app-sidebar">
+            <div class="sidebar-title">
+                <span class="brand-mark">P</span>
+                <div>
+                    <h3>User Panel</h3>
+                    <p>Live parking overview</p>
+                </div>
+            </div>
+
+            <div class="capacity-widget">
+                <div class="capacity-head">
+                    <span>Capacity</span>
+                    <strong data-capacity-percent>0%</strong>
+                </div>
+                <div class="progress-track" aria-label="Parking capacity percentage">
+                    <span class="progress-fill" data-capacity-fill></span>
+                </div>
+                <div class="capacity-meta">
+                    <span><b data-occupied-count>0</b> occupied</span>
+                    <span><b data-available-count>20</b> free</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-links" aria-label="User sidebar">
+                <a href="#searchBar">Find Vehicle</a>
+                <a href="#userAbout">About Us</a>
+                <a href="#userHelp">Help</a>
+            </nav>
+
+            <div class="sidebar-info" id="userAbout">
+                <h4>About Us</h4>
+                <p>City Parking helps visitors check parked vehicles and slot availability.</p>
+            </div>
+
+            <div class="sidebar-info" id="userHelp">
+                <h4>Support</h4>
+                <p>Contact the parking desk for reservation or vehicle record changes.</p>
+            </div>
+        </aside>
+
+        <section class="card">
+            <h2>Find a Parked Vehicle</h2>
+            <input type="text" id="searchBar" class="search-box" placeholder="Type plate number, owner, type, or slot to search...">
+            <div id="userVehiclesContainer"></div>
+        </section>
+    </main>
+
+    <main id="adminPanel" class="container hidden">
+        <aside class="card app-sidebar">
+            <div class="sidebar-title">
+                <span class="brand-mark">P</span>
+                <div>
+                    <h3>Admin Panel</h3>
+                    <p>Operations sidebar</p>
+                </div>
+            </div>
+
+            <div class="capacity-widget">
+                <div class="capacity-head">
+                    <span>Capacity</span>
+                    <strong data-capacity-percent>0%</strong>
+                </div>
+                <div class="progress-track" aria-label="Parking capacity percentage">
+                    <span class="progress-fill" data-capacity-fill></span>
+                </div>
+                <div class="capacity-meta">
+                    <span><b data-occupied-count>0</b> occupied</span>
+                    <span><b data-available-count>20</b> free</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-links" aria-label="Admin sidebar">
+                <a href="#vehicleForm">Park Vehicle</a>
+                <a href="#adminVehiclesContainer">Records</a>
+                <a href="#slotsContainer">Slot Status</a>
+                <a href="#adminAbout">About Us</a>
+            </nav>
+
+            <div class="sidebar-info" id="adminAbout">
+                <h4>About Us</h4>
+                <p>City Parking keeps slot records, vehicle details, and capacity updates in one place.</p>
+            </div>
+        </aside>
+
+        <section class="dashboard-header">
+            <div>
+                <p class="eyebrow">Parking Control</p>
+                <h1>Admin Dashboard</h1>
+            </div>
+            <div class="stats-row">
+                <div class="stat-box">
+                    <span id="totalSlotsCount">20</span>
+                    <small>Total Slots</small>
+                </div>
+                <div class="stat-box">
+                    <span id="availableSlotsCount">18</span>
+                    <small>Available</small>
+                </div>
+                <div class="stat-box">
+                    <span id="acquiredSlotsCount">2</span>
+                    <small>Acquired</small>
+                </div>
+            </div>
+        </section>
+
+        <section class="card admin-form-card">
+            <h2>Admin: Park New Vehicle</h2>
+            <form id="vehicleForm">
+                <div class="form-group">
+                    <label for="plateNumber">Plate Number</label>
+                    <input type="text" id="plateNumber" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="ownerName">Owner Name</label>
+                    <input type="text" id="ownerName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="vehicleType">Vehicle Type</label>
+                    <input type="text" id="vehicleType" placeholder="Car, Bike, Van..." required>
+                </div>
+
+                <p id="vehicleFormMessage" class="error-text"></p>
+                <button type="submit">Park Vehicle</button>
+            </form>
+        </section>
+
+        <section class="card admin-records-card">
+            <h2>Admin: Parking Records</h2>
+            <div id="adminVehiclesContainer"></div>
+        </section>
+
+        <section class="card slots-card">
+            <h2>Admin: Slot Status</h2>
+            <div class="slot-legend">
+                <span><b class="legend-box available"></b> Available</span>
+                <span><b class="legend-box acquired"></b> Acquired</span>
+            </div>
+            <div id="slotsContainer" class="slots-grid"></div>
+        </section>
+    </main>
+
+    <script>
+        let allVehicles = [];
+        const parkingSlots = [
+            'A-01', 'A-02', 'A-03', 'A-04', 'A-05',
+            'A-06', 'A-07', 'A-08', 'A-09', 'A-10',
+            'B-01', 'B-02', 'B-03', 'B-04', 'B-05',
+            'B-06', 'B-07', 'B-08', 'B-09', 'B-10'
+        ];
+
+        const choicePanel = document.getElementById('choicePanel');
+        const adminLoginPanel = document.getElementById('adminLoginPanel');
+        const userPanel = document.getElementById('userPanel');
+        const adminPanel = document.getElementById('adminPanel');
+        const navBar = document.getElementById('navBar');
+        const loginMessage = document.getElementById('loginMessage');
+        const vehicleFormMessage = document.getElementById('vehicleFormMessage');
+        const themeToggleBtn = document.getElementById('themeToggleBtn');
+        const themeText = document.getElementById('themeText');
+        const settingsBtn = document.getElementById('settingsBtn');
+        const settingsPanel = document.getElementById('settingsPanel');
+        const settingsLogoutBtn = document.getElementById('settingsLogoutBtn');
+        const totalSlotsCount = document.getElementById('totalSlotsCount');
+        const availableSlotsCount = document.getElementById('availableSlotsCount');
+        const acquiredSlotsCount = document.getElementById('acquiredSlotsCount');
+        const capacityPercentLabels = document.querySelectorAll('[data-capacity-percent]');
+        const capacityFills = document.querySelectorAll('[data-capacity-fill]');
+        const occupiedCountLabels = document.querySelectorAll('[data-occupied-count]');
+        const availableCountLabels = document.querySelectorAll('[data-available-count]');
+        let spotlightFrame = null;
+        let spotlightX = window.innerWidth / 2;
+        let spotlightY = window.innerHeight / 2;
+
+        function updateSpotlightPosition() {
+            document.body.style.setProperty('--mouse-x', `${spotlightX}px`);
+            document.body.style.setProperty('--mouse-y', `${spotlightY}px`);
+            spotlightFrame = null;
+        }
+
+        document.addEventListener('mousemove', (e) => {
+            spotlightX = e.clientX;
+            spotlightY = e.clientY;
+
+            if (!spotlightFrame) {
+                spotlightFrame = requestAnimationFrame(updateSpotlightPosition);
+            }
+        });
+
+        function applyTheme(theme) {
+            const isNight = theme === 'night';
+            document.body.classList.toggle('night-theme', isNight);
+            themeToggleBtn.classList.toggle('is-night', isNight);
+            themeText.textContent = isNight ? 'Night Mode' : 'Day Mode';
+            themeToggleBtn.title = isNight ? 'Switch to light theme' : 'Switch to night theme';
+            themeToggleBtn.setAttribute('aria-label', isNight ? 'Switch to light theme' : 'Switch to night theme');
+            localStorage.setItem('parkingTheme', theme);
+        }
+
+        applyTheme(localStorage.getItem('parkingTheme') || 'light');
+
+        function showOnly(panel) {
+            choicePanel.classList.add('hidden');
+            adminLoginPanel.classList.add('hidden');
+            userPanel.classList.add('hidden');
+            adminPanel.classList.add('hidden');
+            navBar.classList.add('hidden');
+            settingsPanel.classList.add('hidden');
+            settingsBtn.setAttribute('aria-expanded', 'false');
+
+            panel.classList.remove('hidden');
+        }
+
+        async function loadVehicles() {
+            try {
+                const response = await fetch('/api/vehicles');
+                allVehicles = await response.json();
+                renderUserView(allVehicles);
+                renderAdminView(allVehicles);
+                renderSlotStatus(allVehicles);
+            } catch (err) {
+                console.error('Error loading vehicles:', err);
+            }
+        }
+
+        function renderUserView(vehiclesArray) {
+            const container = document.getElementById('userVehiclesContainer');
+
+            if (vehiclesArray.length === 0) {
+                container.innerHTML = '<p>No parked vehicles found.</p>';
+                return;
+            }
+
+            container.innerHTML = vehiclesArray.map(vehicle => `
+                <div class="vehicle-item">
+                    <h4>${vehicle.plateNumber}</h4>
+                    <p>Owner: ${vehicle.ownerName} | Type: ${vehicle.vehicleType} | Slot: ${vehicle.slotNumber}</p>
+                </div>
+            `).join('');
+        }
+
+        function renderAdminView(vehiclesArray) {
+            const container = document.getElementById('adminVehiclesContainer');
+
+            if (vehiclesArray.length === 0) {
+                container.innerHTML = '<p>No parking records available.</p>';
+                return;
+            }
+
+            container.innerHTML = vehiclesArray.map(vehicle => `
+                <div class="vehicle-item">
+                    <h4>${vehicle.plateNumber}</h4>
+                    <p>Owner: ${vehicle.ownerName} | Type: ${vehicle.vehicleType} | Slot: ${vehicle.slotNumber}</p>
+                    <button class="delete-btn" onclick="deleteVehicle(${vehicle.id})">Remove Vehicle</button>
+                </div>
+            `).join('');
+        }
+
+        function renderSlotStatus(vehiclesArray) {
+            const container = document.getElementById('slotsContainer');
+            const acquiredSlots = vehiclesArray.map(vehicle => vehicle.slotNumber.toUpperCase());
+            const acquiredCount = parkingSlots.filter(slot => acquiredSlots.includes(slot)).length;
+            const availableCount = parkingSlots.length - acquiredCount;
+            const capacityPercent = Math.round((acquiredCount / parkingSlots.length) * 100);
+
+            totalSlotsCount.textContent = parkingSlots.length;
+            availableSlotsCount.textContent = availableCount;
+            acquiredSlotsCount.textContent = acquiredCount;
+            updateCapacitySidebar(capacityPercent, acquiredCount, availableCount);
+
+            container.innerHTML = parkingSlots.map(slot => {
+                const isAcquired = acquiredSlots.includes(slot);
+                const statusClass = isAcquired ? 'acquired' : 'available';
+                const statusIcon = isAcquired ? '●' : '✓';
+
+                return `
+                    <div class="slot-box ${statusClass}">
+                        <strong>${slot}</strong>
+                        <span class="slot-icon">${statusIcon}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateCapacitySidebar(capacityPercent, acquiredCount, availableCount) {
+            capacityPercentLabels.forEach(label => {
+                label.textContent = `${capacityPercent}%`;
+            });
+
+            capacityFills.forEach(fill => {
+                fill.style.width = `${capacityPercent}%`;
+            });
+
+            occupiedCountLabels.forEach(label => {
+                label.textContent = acquiredCount;
+            });
+
+            availableCountLabels.forEach(label => {
+                label.textContent = availableCount;
+            });
+        }
+
+        document.getElementById('userChoiceBtn').addEventListener('click', () => {
+            showOnly(userPanel);
+            navBar.classList.remove('hidden');
+            loadVehicles();
+        });
+
+        document.getElementById('adminChoiceBtn').addEventListener('click', () => {
+            showOnly(adminLoginPanel);
+            loginMessage.textContent = '';
+            document.getElementById('loginForm').reset();
+        });
+
+        document.getElementById('backToChoiceBtn').addEventListener('click', () => {
+            showOnly(choicePanel);
+        });
+
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            showOnly(choicePanel);
+        });
+
+        settingsLogoutBtn.addEventListener('click', () => {
+            showOnly(choicePanel);
+        });
+
+        themeToggleBtn.addEventListener('click', () => {
+            const nextTheme = document.body.classList.contains('night-theme') ? 'light' : 'night';
+            applyTheme(nextTheme);
+        });
+
+        settingsBtn.addEventListener('click', () => {
+            const isOpen = !settingsPanel.classList.contains('hidden');
+            settingsPanel.classList.toggle('hidden', isOpen);
+            settingsBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.settings-menu')) {
+                settingsPanel.classList.add('hidden');
+                settingsBtn.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        document.getElementById('searchBar').addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            const filtered = allVehicles.filter(vehicle =>
+                vehicle.plateNumber.toLowerCase().includes(searchTerm) ||
+                vehicle.ownerName.toLowerCase().includes(searchTerm) ||
+                vehicle.vehicleType.toLowerCase().includes(searchTerm) ||
+                vehicle.slotNumber.toLowerCase().includes(searchTerm)
+            );
+            renderUserView(filtered);
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const username = document.getElementById('adminUsername').value;
+            const password = document.getElementById('adminPassword').value;
+
+            const response = await fetch('/api/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password })
+            });
+
+            const result = await response.json();
+
+            if (result.success) {
+                showOnly(adminPanel);
+                navBar.classList.remove('hidden');
+                loadVehicles();
+            } else {
+                loginMessage.textContent = result.message;
+            }
+        });
+
+        document.getElementById('vehicleForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const plateNumber = document.getElementById('plateNumber').value;
+            const ownerName = document.getElementById('ownerName').value;
+            const vehicleType = document.getElementById('vehicleType').value;
+            vehicleFormMessage.textContent = '';
+
+            const response = await fetch('/api/vehicles', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ plateNumber, ownerName, vehicleType })
+            });
+
+            const result = await response.json();
+
+            if (response.ok) {
+                document.getElementById('vehicleForm').reset();
+                loadVehicles();
+            } else {
+                vehicleFormMessage.textContent = result.message;
+            }
+        });
+
+        async function deleteVehicle(id) {
+            const response = await fetch(`/api/vehicles/${id}`, { method: 'DELETE' });
+
+            if (response.ok) {
+                loadVehicles();
+            }
+        }
+    </script>
+</body>
+</html>
